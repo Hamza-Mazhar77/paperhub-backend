@@ -1,4 +1,5 @@
 import Program from "../models/program.model.js";
+import { createDefaultSemesters } from "./semester.service.js";
 
 export const createProgramService = async (data) => {
   const { name, college } = data;
@@ -10,6 +11,8 @@ export const createProgramService = async (data) => {
   }
 
   const program = await Program.create({ name, college });
+  
+  await createDefaultSemesters(program._id);
 
   return program;
 };

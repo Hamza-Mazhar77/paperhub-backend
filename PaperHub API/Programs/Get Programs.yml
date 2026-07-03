@@ -5,7 +5,18 @@ info:
 
 http:
   method: GET
-  url: ""
+  url: http://localhost:5000/api/v1/programs
+  body:
+    type: json
+    data: |-
+      {
+        "data": [
+          {
+            "_id": "6a47953f8fb156851371c8fc",
+            "name": "IMCB H-9"
+          }
+        ]
+      }
   auth: inherit
 
 settings:

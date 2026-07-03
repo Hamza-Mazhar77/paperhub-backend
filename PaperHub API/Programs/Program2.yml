@@ -1,11 +1,18 @@
 info:
-  name: Create Program
+  name: Program2
   type: http
-  seq: 1
+  seq: 3
 
 http:
   method: POST
   url: http://localhost:5000/api/v1/programs
+  body:
+    type: json
+    data: |-
+      {
+        "name": "BS CS",
+        "college": "6a47953f8fb156851371c8fc"
+      }
   auth: inherit
 
 settings:

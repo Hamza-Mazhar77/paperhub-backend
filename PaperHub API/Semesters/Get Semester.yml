@@ -1,0 +1,15 @@
+info:
+  name: Get Semester
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:5000/api/v1/semesters/6a47a179a0c9d8ca451bdcaa
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
