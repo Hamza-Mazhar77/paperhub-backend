@@ -1,7 +1,7 @@
 import {
   registerUserService,
   loginUserService,
-} from "../services/auth.services.js";
+} from "../services/auth.service.js";
 
 export const registerUser = async (req, res) => {
   try {
@@ -78,4 +78,3 @@ export const loginUser = async (req, res) => {
     });
   }
 };
-

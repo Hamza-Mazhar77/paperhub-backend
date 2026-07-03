@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
+import { generateToken } from "../utils/jwt.js";
 
 export const registerUserService = async (userData) => {
   const { email, phone, password } = userData;
@@ -36,31 +37,32 @@ export const registerUserService = async (userData) => {
 };
 
 export const loginUserService = async (login, password) => {
-  // 1. find user by email or phone
   const user = await User.findOne({
-    $or: [{ email: login }, { phone: login }],
-  }).populate("college program");
+    $or: [
+      { email: login },
+      { phone: login }
+    ]
+  })
+    .populate("college")
+    .populate("program");
 
   if (!user) {
-    throw new Error("Invalid credentials");
+    throw new Error("Invalid email/phone or password.");
   }
 
-  // 2. check password
-  const isMatch = await bcrypt.compare(password, user.password);
-
-  if (!isMatch) {
-    throw new Error("Invalid credentials");
-  }
-
-  // 3. generate JWT token
-  const token = jwt.sign(
-    {
-      id: user._id,
-      role: user.role,
-    },
-    process.env.JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN }
+  const isPasswordCorrect = await bcrypt.compare(
+    password,
+    user.password
   );
 
-  return { user, token };
+  if (!isPasswordCorrect) {
+    throw new Error("Invalid email/phone or password.");
+  }
+
+  const token = generateToken(user);
+
+  return {
+    user,
+    token,
+  };
 };

@@ -1,7 +1,7 @@
 import {
   createCollegeService,
   getAllCollegesService,
-} from "../services/college.services.js";
+} from "../services/college.service.js";
 
 export const createCollege = async (req, res) => {
   try {

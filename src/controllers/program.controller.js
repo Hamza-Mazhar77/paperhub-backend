@@ -1,7 +1,7 @@
 import {
   createProgramService,
   getAllProgramsService,
-} from "../services/program.services.js";
+} from "../services/program.service.js";
 
 export const createProgram = async (req, res) => {
   try {
